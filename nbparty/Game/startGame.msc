@@ -23,12 +23,21 @@
 @var this.removeOfflinePlayers()
 @var this.checkForWinner()
 
-# save list of players in game for leaderboard update
-@var this.persistent_players = this.players
+@var this.persistent_players.clear()
+# save list of players in game for leaderboard update (deep copy)
+@for Int i in list::range(0, this.players.length())
+    @var this.persistent_players.append(this.players[i])
+@done
+
+@var this.messageAllPlayers("player list: {{this.players}}")
+@var this.messageAllPlayers("persistent player list: {{this.persistent_players}}")
 
 @var this.determineIfStatsValid()
 @if (!this.stats_valid)
     @var this.messagePlayersOnStage("[Not Block Party] All stats are invalidated for this game! Not enough players.")
+
+    @var this.stats_valid = true
+    @var this.messagePlayersOnStage("overriding and making stats valid")
 @fi
 
 # in theory last round never gets reached

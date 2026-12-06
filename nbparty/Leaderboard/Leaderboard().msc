@@ -1,0 +1,3 @@
+@fast
+
+@var this.ordered_players = Player[]

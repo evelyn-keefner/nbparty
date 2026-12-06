@@ -1,0 +1,3 @@
+@fast
+
+@var this.leaderboards = nbparty::Leaderboard[nbparty::Leaderboard(), nbparty::Leaderboard(), nbparty::Leaderboard(), nbparty::Leaderboard(), nbparty::Leaderboard()]

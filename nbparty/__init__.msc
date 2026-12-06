@@ -12,10 +12,10 @@
 @player [nbparty] initializing neutral stage
 @var nbparty::initNeutralStage()
 
-@player [nparty] initilazing leaderboards
+@player [nbparty] initializing leaderboards
 @var nbparty::initLeaderboards()
 
-# game should be initialized last as it relies on initStages(), initNeutralStage() and initLeaderboards()
+# game should be initialized last as it relies on initStages(), initNeutralStage()
 @player [nbparty] initializing game object
 @var nbparty::initGame()
 

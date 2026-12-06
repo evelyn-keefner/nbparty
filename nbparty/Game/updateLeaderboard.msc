@@ -1,0 +1,126 @@
+# updateLeaderboard(Player player, Int mode_index, Int stat_type)
+    # Mapping
+    # 0 deaths
+    # 1 stages passed
+    # 2 highest stage
+    # 3 wins
+    # 4 average rounds survived
+@fast
+
+@define Int max_length = 256
+@define Int remove_index
+@define Player[] leaderboard
+
+@if (stat_type == 0)
+    @define Int player_death_stat = nbparty::deaths[Player(player_name)][mode_index]
+    @var leaderboard = this.leaderboards[mode_index].leaderboards[0].ordered_players
+
+    @var remove_index = leaderboard.find(Player(player_name))
+    @if (remove_index != -1)
+        @var leaderboard.remove(remove_index)
+    @fi
+
+    @for Int insert_index in list::range(0, leaderboard.length())
+        @if player_death_stat >= nbparty::deaths[leaderboard[insert_index]][mode_index]
+            @var leaderboard.add(Player(player_name), insert_index)
+            @if leaderboard.length() > max_length
+                @var leaderboard.remove(leaderboard.length() - 1)
+            @fi 
+            @return
+        @fi
+    @done
+
+    @if leaderboard.length() < max_length
+        @var leaderboard.add(Player(player_name), leaderboard.length())
+    @fi 
+
+@elseif (stat_type == 1)
+    @define Int player_stages_passed_stat = nbparty::stages_passed[Player(player_name)][mode_index]
+    @var leaderboard = this.leaderboards[mode_index].leaderboards[1].ordered_players
+
+    @var remove_index = leaderboard.find(Player(player_name))
+    @if (remove_index != -1)
+        @var leaderboard.remove(remove_index)
+    @fi
+
+    @for Int insert_index in list::range(0, leaderboard.length())
+        @if player_stages_passed_stat >= nbparty::stages_passed[leaderboard[insert_index]][mode_index]
+            @var leaderboard.add(Player(player_name), insert_index)
+            @if leaderboard.length() > max_length
+                @var leaderboard.remove(leaderboard.length() - 1)
+            @fi 
+            @return
+        @fi
+    @done
+
+    @if leaderboard.length() < max_length
+        @var leaderboard.add(Player(player_name), leaderboard.length())
+    @fi 
+@elseif (stat_type == 2)
+    @define Int player_highest_stage_stat = nbparty::highest_stage[Player(player_name)][mode_index]
+    @var leaderboard = this.leaderboards[mode_index].leaderboards[2].ordered_players
+
+    @var remove_index = leaderboard.find(Player(player_name))
+    @if (remove_index != -1)
+        @var leaderboard.remove(remove_index)
+    @fi
+
+    @for Int insert_index in list::range(0, leaderboard.length())
+        @if player_highest_stage_stat >= nbparty::highest_stage[leaderboard[insert_index]][mode_index]
+            @var leaderboard.add(Player(player_name), insert_index)
+            @if leaderboard.length() > max_length
+                @var leaderboard.remove(leaderboard.length() - 1)
+            @fi 
+            @return
+        @fi
+    @done
+
+    @if leaderboard.length() < max_length
+        @var leaderboard.add(Player(player_name), leaderboard.length())
+    @fi 
+@elseif (stat_type == 3)
+    @define Int player_wins_stat = nbparty::wins[Player(player_name)][mode_index]
+    @var leaderboard = this.leaderboards[mode_index].leaderboards[3].ordered_players
+
+    @var remove_index = leaderboard.find(Player(player_name))
+    @if (remove_index != -1)
+        @var leaderboard.remove(remove_index)
+    @fi
+
+    @for Int insert_index in list::range(0, leaderboard.length())
+        @if player_wins_stat >= nbparty::wins[leaderboard[insert_index]][mode_index]
+            @var leaderboard.add(Player(player_name), insert_index)
+            @if leaderboard.length() > max_length
+                @var leaderboard.remove(leaderboard.length() - 1)
+            @fi 
+            @return
+        @fi
+    @done
+
+    @if leaderboard.length() < max_length
+        @var leaderboard.add(Player(player_name), leaderboard.length())
+    @fi 
+@elseif (stat_type == 4) 
+    @define Double player_average_rounds_survived_stat = nbparty::average_rounds_survived[Player(player_name)][mode_index]
+    @var leaderboard = this.leaderboards[mode_index].leaderboards[4].ordered_players
+
+    @var remove_index = leaderboard.find(Player(player_name))
+    @if (remove_index != -1)
+        @var leaderboard.remove(remove_index)
+    @fi
+
+    @for Int insert_index in list::range(0, leaderboard.length())
+        # this comparison might break because it's comparison between two floating points numbers? maybe a stat - stat >= 0.001 might work or something if it becomes a problem but im not sure if it will be
+        @if player_average_rounds_survived_stat >= nbparty::average_rounds_survived[leaderboard[insert_index]][mode_index]
+            @var leaderboard.add(Player(player_name), insert_index)
+            @if leaderboard.length() > max_length
+                @var leaderboard.remove(leaderboard.length() - 1)
+            @fi 
+            @return
+        @fi
+    @done
+
+    @if leaderboard.length() < max_length
+        @var leaderboard.add(Player(player_name), leaderboard.length())
+    @fi 
+@fi

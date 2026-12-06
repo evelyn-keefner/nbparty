@@ -5,7 +5,8 @@
     Stage[] challenge_stages
     Stage[] evil_stages
     Stage neutral_stage
-    Leaderboard[] leaderboards
+    LeaderboardWrapper[] leaderboards
+
     relative Int[] deaths = Int[0, 0, 0]
     relative Int[] stages_passed = Int[0, 0, 0]
     relative Int[] highest_stage = Int[0, 0, 0]
@@ -18,8 +19,8 @@
     initChallengeStages()
     initEvilStages()
     initNeutralStage()
-    initGame()
     initLeaderboards()
+    initGame()
 
     # purely for reference, death region needs to be setup by admin
     initAreas()
@@ -134,12 +135,16 @@
 
         Boolean stats_valid
 
-        Leaderboard[] leaderboards
+        # Mapping
+        # 0 easy
+        # 1 normal
+        # 2 evil
+        LeaderboardWrapper[] leaderboards
 
         # Default constructor
-        Game(Int x, Int y, Int z, Int xend, Int yend, Int zend, Int death_area_height, Stage[] stages, Stage[] evil_stages, Stage neutral_stage, Leaderboard[] leaderboards)
+        Game(Int x, Int y, Int z, Int xend, Int yend, Int zend, Int death_area_height, Stage[] stages, Stage[] evil_stages, Stage neutral_stage, LeaderboardWrapper[] leaderboards)
 
-        # text display 
+        #derv text display 
         # checks to see if join sign exists in list of join signs, then if not, kills existing text displays there, and creates a new one (then adds entity to list)
         addTextDisplayToListFromJoinSign(Block block)
         # takes current player list then changes all text display data (in the list) to have the list of players
@@ -219,36 +224,29 @@
         # neutral stage loaded, waiting. TODO: add bossbar
         Boolean waitForRoundToStart()
 
-        # leaderboard 
+        # stats
         Int getIndexFromCurrentMode()
-        updateLeaderBoards()
+        updateLeaderboard(String player_name, Int mode_index, Int stat_type)
+        updateLeaderboards()
     @endclass
 
     @class Leaderboard
-        Block cycle_difficulty_button
-        Entity text_display
-        Int index
-        # how the leaderboard knows what stat it is displaying
-        # 0: Deaths
-        # 1: Stages Passed
-        # 2: Wins
-        # 3: Highest Round Reached
-        # 4: Average Rounds Survived
-        Int stat_key
+        Player[] ordered_players
 
-        # leaderboard_data[# corresponding to mode].elements[index for player in stat]
-        ListWrapper[] leaderboard_data
-
-        Leaderboard(Int x, Int y, Int z, Int stat_key)
-
-        cycleDifficulty()
-        updateLeaderboard(String text_display_text)
+        # empty constructor
+        Leaderboard()
     @endclass
 
-    @class ListWrapper
-        String[] elements
+    @class LeaderboardWrapper
+        # Mapping
+        # 0 deaths
+        # 1 stages passed
+        # 2 highest stage
+        # 3 wins
+        # 4 average rounds survived
+        Leaderboard[] leaderboards
 
-        ListWrapper(String[] elements)
+        # empty constructor
+        LeaderboardWrapper()
     @endclass
-
 @endnamespace

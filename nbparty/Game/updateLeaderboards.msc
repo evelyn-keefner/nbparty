@@ -1,13 +1,9 @@
 # method updateLeaderboards()
 @fast
 
-@define String[] death_leaderboard = this.death_stats[this.getIndexFromCurrentMode()].elements
-@define String[] stages_passed_leaderboard = this.stages_passed_stats[this.getIndexFromCurrentMode()].elements
-@define String[] highest_stage_leaderboard = this.highest_stage_stats[this.getIndexFromCurrentMode()].elements
-@define String[] win_leaderboard = this.win_stats[this.getIndexFromCurrentMode()].elements
-@define String[] average_round_survived_leaderboard = this.average_rounds_survived_stats[this.getIndexFromCurrentMode()].elements
-
-@define Int[] death_value_leaderboard = Int[]
-@define Int[] stages_passed_value_leaderboard = Int[]
-@define Int[] highest_stage_value_leaderboard = Int[]
-@define Int[] win_value_leaderboard = Int[]
+@for Int player_index in list::range(0, this.persistent_players.length())
+    @for Int stat_index in list::range(0, 5)
+        @var this.messageAllPlayers("updating leaderboard stat")
+        @var this.updateLeaderboard(this.persistent_players[player_index], this.getIndexFromCurrentMode(), stat_index)
+    @done
+@done

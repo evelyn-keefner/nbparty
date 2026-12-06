@@ -1,10 +1,13 @@
 @fast
-@var  this.updateLeaderboards()
 @var this.messageAllPlayers("The party is over now.")
 @var this.resetStage()
+@var this.updateLeaderboards()
+@var this.messageAllPlayers("persistent player list: {{this.persistent_players}}")
+
 @var this.game_active = false
 @var this.round = 0
 @var this.players.clear()
+@var this.persistent_players.clear()
 @var this.updatePlayerListDisplays()
 @bypass /bossbar remove nbparty
 
