@@ -3,7 +3,6 @@
 
 @for Int player_index in list::range(0, this.persistent_players.length())
     @for Int stat_index in list::range(0, 5)
-        @var this.messageAllPlayers("updating leaderboard stat")
         @var this.updateLeaderboard(this.persistent_players[player_index], this.getIndexFromCurrentMode(), stat_index)
     @done
 @done

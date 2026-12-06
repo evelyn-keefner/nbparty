@@ -2,7 +2,6 @@
 @var this.messageAllPlayers("The party is over now.")
 @var this.resetStage()
 @var this.updateLeaderboards()
-@var this.messageAllPlayers("persistent player list: {{this.persistent_players}}")
 
 @var this.game_active = false
 @var this.round = 0

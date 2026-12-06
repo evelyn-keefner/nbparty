@@ -13,7 +13,8 @@
         @console /execute in minecraft:theta run playsound minecraft:entity.villager.no master {{player.string()}} ~ ~ ~ 1.0 1.27
         @player [Not Block Party] There are no players to start the game with!
     @else
-        @var nbparty::currentGame.startGame()
-        # @console /function execute nbparty::currentGame.startGame()
+        # @console for release, @var for testing (to include player context and get proper errors)
+        # @var nbparty::currentGame.startGame()
+        @console /function execute nbparty::currentGame.startGame()
     @fi
 @fi
