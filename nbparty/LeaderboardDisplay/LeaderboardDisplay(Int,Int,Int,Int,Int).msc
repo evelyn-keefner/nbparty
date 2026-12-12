@@ -1,15 +1,14 @@
 # LeaderboardDisplay(Int x, Int y, Int z, Int yaw, Int pitch)
-@fast
 @var this.current_mode_index = 0
 @var this.current_stat_index = 0
 
 # remove any possible previous display
-@bypass /minecraft:kill @e[type=minecraft:text_display,limit=3,distance=..3]
-@bypass /minecraft:kill @e[type=minecraft:interaction,limit=3,distance=..3]
-@bypass /execute positioned {{x + 3}} {{y + 3}} {{z + 3}} run minecraft:kill @e[type=minecraft:text_display,limit=2,distance=..3]
+@bypass /execute in minecraft:theta positioned {{x}} {{y}} {{z}} run minecraft:kill @e[type=minecraft:text_display,limit=10,distance=..2]
+@bypass /execute in minecraft:theta positioned {{x}} {{y}} {{z}} run minecraft:kill @e[type=minecraft:interaction,limit=10,distance=..2]
+@bypass /execute in minecraft:theta positioned {{x}} {{y + 3}} {{z}} run minecraft:kill @e[type=minecraft:text_display,limit=10,distance=..2]
 
 @define String mode_switcher_script = "https://paste.minr.org/ijabegimec"
-@define String refresh_script = "https://paste.minr.org/aqaluzusacl"
+@define String refresh_script = "https://paste.minr.org/aqaluzusac"
 @define String stat_switcher_script = "https://paste.minr.org/rimolodehe"
 
 # randomize before every creation of a new entity
@@ -21,13 +20,15 @@
 # leaderboard title
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
 @var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@player [nbparty] summoning leaderboard title
 @bypass /execute in minecraft:theta run summon minecraft:text_display {{x}} {{y + 4}} {{z}} {billboard:"fixed",text:["LEADERBOARD"],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.leaderboard_title_text_display = Entity(entity_UUID)
 
 # actual leaderboard w names
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
 @var entity_UUID = aktools::integer_list_to_uuid(iUUID)
-@bypass /execute in minecraft:theta run summon minecraft:text_display {{x}} {{y + 3.5}} {{z}} {billboard:"fixed",text:[""],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+@player [nbparty] summoning leaderboard text display
+@bypass /execute in minecraft:theta run summon minecraft:text_display {{x}} {{y + 0.8}} {{z}} {billboard:"fixed",text:[""],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.main_text_display = Entity(entity_UUID)
 
 # mode switcher button text
@@ -43,27 +44,33 @@
 @elseif (yaw == -180)
     @var adjusted_x = x + 1
 @fi
+@player [nbparty] summoning mode button text display
 @bypass /execute in minecraft:theta run summon minecraft:text_display {{adjusted_x}} {{y}} {{adjusted_z}} {billboard:"fixed",text:["M"],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.mode_switcher_text_display = Entity(entity_UUID)
 
 # mode switcher interation entity
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
 @var entity_UUID = aktools::integer_list_to_uuid(iUUID)
-@bypass /execute in minecraft:theta run summon minecraft:interaction{{adjusted_x}} {{y}} {{adjusted_z}} {UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+@player [nbparty] summoning mode switcher interactiton
+@bypass /execute in minecraft:theta run summon minecraft:interaction {{adjusted_x}} {{y}} {{adjusted_z}} {width:0.5f,height:0.5f,UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.mode_switcher_interaction = Entity(entity_UUID)
+@player [nbparty] importing mode switcher script to interaction entity
 @command /s i e {{entity_UUID}} {{mode_switcher_script}}
 
 # refresh leaderboard button text
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
 @var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@player [nbparty] summoning refresh button text display
 @bypass /execute in minecraft:theta run summon minecraft:text_display {{x}} {{y}} {{z}} {billboard:"fixed",text:["R"],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.refresh_text_display = Entity(entity_UUID)
 
 # refresh leaderboard interaction entity
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
 @var entity_UUID = aktools::integer_list_to_uuid(iUUID)
-@bypass /execute in minecraft:theta run summon minecraft:interaction{{x}} {{y}} {{z}} {UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+@player [nbparty] summoning refresh button interaction
+@bypass /execute in minecraft:theta run summon minecraft:interaction {{x}} {{y}} {{z}} {width:0.5f,height:0.5f,UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.refresh_interaction = Entity(entity_UUID)
+@player [nbparty] importing refresh script to interaction entity
 @command /s i e {{entity_UUID}} {{refresh_script}}
 
 # stat switcher button text
@@ -79,12 +86,15 @@
 @elseif (yaw == -180)
     @var adjusted_x = x - 1
 @fi
+@player [nbparty] summoning stat switcher button text display
 @bypass /execute in minecraft:theta run summon minecraft:text_display {{adjusted_x}} {{y}} {{adjusted_z}} {billboard:"fixed",text:["S"],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.stat_switcher_text_display = Entity(entity_UUID)
 
 # stat switcher interaction entity
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
 @var entity_UUID = aktools::integer_list_to_uuid(iUUID)
-@bypass /execute in minecraft:theta run summon minecraft:interaction{{adjusted_x}} {{y}} {{adjusted_z}} {UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+@player [nbparty] summoning stat switcher button interaction
+@bypass /execute in minecraft:theta run summon minecraft:interaction {{adjusted_x}} {{y}} {{adjusted_z}} {width:0.5f,height:0.5f,UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.stat_switcher_interaction = Entity(entity_UUID)
+@player [nbparty] importing stat switcher script to interaction entity
 @command /s i e {{entity_UUID}} {{stat_switcher_script}}

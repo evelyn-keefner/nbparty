@@ -10,3 +10,5 @@
 @done
 
 @var current_display.current_mode_index = (current_display.current_mode_index + 1) % 3
+
+@var this.updateAndDrawLeaderboard(current_display, player, current_display.current_mode_index, current_display.current_stat_index)

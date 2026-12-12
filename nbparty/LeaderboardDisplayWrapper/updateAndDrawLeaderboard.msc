@@ -2,7 +2,9 @@
 @fast
 
 @define Player[] player_list = nbparty::leaderboards[mode].leaderboards[stat].ordered_players
-@define Double[] contiguous_double_list = Double[]
+@define Double[] parallel_stat_list = Double[]
+@define Int player_list_length
+@define Double current_player_stat
 @define String title_text = ""
 @define String leaderboard_text = ""
 
@@ -14,23 +16,52 @@
     @var title_text += "Evil Mode: "
 @fi
 
-        # Mapping
-        # 0 deaths
-        # 1 stages passed
-        # 2 highest stage
-        # 3 wins
-        # 4 average rounds survived
+@if (player_list.length() < 10)
+    @var player_list_length =  player_list.length()
+@else
+    @var player_list_length = 10
+@fi
+
 @if (stat == 0)
     @var title_text += "Deaths"
+    @for Int i in list::range(0, player_list_length)
+        @var parallel_stat_list.append(math::roundToPlaces(Double(nbparty::deaths[player_list[i]][mode]), 0))
+    @done
+    @var current_player_stat = math::roundToPlaces(Double(nbparty::deaths[player][mode]), 0)
 @elseif (stat == 1)
     @var title_text += "Stages Passed"
+    @for Int i in list::range(0, player_list_length)
+        @var parallel_stat_list.append(math::roundToPlaces(Double(nbparty::stages_passed[player_list[i]][mode]), 0))
+    @done
+    @var current_player_stat = math::roundToPlaces(Double(nbparty::stages_passed[player][mode]), 0)
 @elseif (stat == 2)
     @var title_text += "Highest Stage Reached"
+    @for Int i in list::range(0, player_list_length)
+        @var parallel_stat_list.append(math::roundToPlaces(Double(nbparty::highest_stage[player_list[i]][mode]), 0))
+    @done
+    @var current_player_stat = math::roundToPlaces(Double(nbparty::highest_stage[player][mode]), 0)
 @elseif (stat == 3)
     @var title_text += "Wins"
+    @for Int i in list::range(0, player_list_length)
+        @var parallel_stat_list.append(math::roundToPlaces(Double(nbparty::wins[player_list[i]][mode]), 0))
+    @done
+    @var current_player_stat = math::roundToPlaces(Double(nbparty::wins[player][mode]), 0)
 @elseif (stat == 4)
     @var title_text += "Average Rounds Survived"
+    @for Int i in list::range(0, player_list_length)
+        @var parallel_stat_list.append(math::roundToPlaces(nbparty::average_rounds_survived[player_list[i]][mode], 2))
+    @done
+    @var current_player_stat = math::roundToPlaces(Double(nbparty::average_rounds_survived[player][mode]), 2)
 @fi
+
+@for Int i in list::range(0, 10)
+    @if ((i + 1) > player_list_length)
+        @var leaderboard_text += "{{i + 1}}. " + "\n"
+    @else
+        @var leaderboard_text += "{{i + 1}}. {{player_list[i]}} - {{parallel_stat_list[i]}}" + "\n"
+    @fi
+@done
+@var leaderboard_text += "\n" + "{{player}} - {{current_player_stat}}"
 
 @bypass /data modify entity {{leaderboard.leaderboard_title_text_display.getUniqueId()}} text set value {"text":"{{title_text}}"}
 @bypass /data modify entity {{leaderboard.main_text_display.getUniqueId()}} text set value {"text":"{{leaderboard_text}}"}
