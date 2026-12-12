@@ -1,0 +1,5 @@
+@fast
+
+@var nbparty::leaderboard_displays = nbparty::LeaderboardDisplayWrapper()
+@var nbparty::leaderboard_displays.leaderboard_displays.append(nbparty::LeaderboardDisplay(9961, 86, 10054, 0, 0))
+@var nbparty::leaderboard_displays.leaderboard_displays.append(nbparty::LeaderboardDisplay(9957, 86, 10054, 0, 0))

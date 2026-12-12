@@ -1,0 +1,3 @@
+@fast
+
+@var nbparty::leaderboard_displays.statSwitcherImplementation(entity, player)

@@ -1,0 +1,12 @@
+# method modeSwitcherImplementation(Entity entity, Player player)
+@fast
+
+@define nbparty::LeaderboardDisplay current_display
+
+@for nbparty::LeaderboardDisplay ld in nbparty::leaderboard_displays.leaderboard_displays
+    @if (ld.mode_switcher_interaction == entity)
+        @var current_display = ld
+    @fi
+@done
+
+@var current_display.current_mode_index = (current_display.current_mode_index + 1) % 3

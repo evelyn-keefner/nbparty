@@ -6,6 +6,7 @@
     Stage[] evil_stages
     Stage neutral_stage
     LeaderboardWrapper[] leaderboards
+    LeaderboardDisplayWrapper leaderboard_displays
 
     relative Int[] deaths = Int[0, 0, 0]
     relative Int[] stages_passed = Int[0, 0, 0]
@@ -20,6 +21,7 @@
     initEvilStages()
     initNeutralStage()
     initLeaderboards()
+    initLeaderboardDisplays()
     initGame()
 
     # purely for reference, death region needs to be setup by admin
@@ -248,5 +250,42 @@
 
         # empty constructor
         LeaderboardWrapper()
+    @endclass
+
+    @class LeaderboardDisplayWrapper
+        LeaderboardDisplay[] leaderboard_displays
+
+        # empty constructor intitalizes leaderboard_displays to initial empty array before init function is ran to fill it
+        LeaderboardDisplayWrapper()
+
+        # go on actual entities, the pastebin links that call these functions are made already
+        modeSwitcher(Entity entity, Player player)
+        refresh(Entity entity, Player player)
+        statSwitcher(Entity entity, Player player)
+
+        modeSwitcherImplementation(Entity entity, Player player)
+        refreshImplementation(Entity entity, Player player)
+        statSwitcherImplementation(Entity entity, Player player)
+
+        updateAndDrawLeaderboard(LeaderboardDisplay leaderboard, Player player, Int mode, Int stat)
+    @endclass
+
+    @class LeaderboardDisplay
+        Int current_mode_index
+        Int current_stat_index
+        Entity leaderboard_title_text_display
+        Entity main_text_display
+
+        Entity mode_switcher_text_display
+        Entity mode_switcher_interaction
+
+        Entity refresh_text_display
+        Entity refresh_interaction
+
+        Entity stat_switcher_text_display
+        Entity stat_switcher_interaction
+
+        # constructor physically summons & constructs leaderboard & imports scripts onto interaction entities
+        LeaderboardDisplay(Int x, Int y, Int z, Int yaw, Int pitch)
     @endclass
 @endnamespace

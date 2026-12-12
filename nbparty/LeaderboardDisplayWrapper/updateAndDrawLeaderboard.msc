@@ -1,0 +1,36 @@
+# method updateAndDrawLeaderboard(LeaderboardDisplay leaderboard, Player player, Int mode, Int stat)
+@fast
+
+@define Player[] player_list = nbparty::leaderboards[mode].leaderboards[stat].ordered_players
+@define Double[] contiguous_double_list = Double[]
+@define String title_text = ""
+@define String leaderboard_text = ""
+
+@if (mode == 0)
+    @var title_text += "Easy Mode: "
+@elseif (mode == 1)
+    @var title_text += "Normal Mode: "
+@elseif (mode == 2)
+    @var title_text += "Evil Mode: "
+@fi
+
+        # Mapping
+        # 0 deaths
+        # 1 stages passed
+        # 2 highest stage
+        # 3 wins
+        # 4 average rounds survived
+@if (stat == 0)
+    @var title_text += "Deaths"
+@elseif (stat == 1)
+    @var title_text += "Stages Passed"
+@elseif (stat == 2)
+    @var title_text += "Highest Stage Reached"
+@elseif (stat == 3)
+    @var title_text += "Wins"
+@elseif (stat == 4)
+    @var title_text += "Average Rounds Survived"
+@fi
+
+@bypass /data modify entity {{leaderboard.leaderboard_title_text_display.getUniqueId()}} text set value {"text":"{{title_text}}"}
+@bypass /data modify entity {{leaderboard.main_text_display.getUniqueId()}} text set value {"text":"{{leaderboard_text}}"}

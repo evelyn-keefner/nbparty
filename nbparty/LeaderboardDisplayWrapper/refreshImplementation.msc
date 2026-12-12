@@ -1,0 +1,12 @@
+# method refreshImplementation(Entity entity, Player player)
+@fast
+
+@define nbparty::LeaderboardDisplay current_display
+
+@for nbparty::LeaderboardDisplay ld in nbparty::leaderboard_displays.leaderboard_displays
+    @if (ld.refresh_interaction == entity)
+        @var current_display = ld
+    @fi
+@done
+
+@var this.updateAndDrawLeaderboard(current_display, player, current_display.current_mode_index, current_display.current_stat_index)
