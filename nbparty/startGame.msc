@@ -2,6 +2,13 @@
 @var nbparty::currentGame.removeOfflinePlayers()
 @var nbparty::currentGame.updatePlayerListDisplays()
 
+@if (nbparty::start_sign_locked)
+    @console /execute in minecraft:theta run playsound minecraft:entity.villager.no master {{player.string()}} ~ ~ ~ 1.0 1.27
+    @player [Not Block Party] The start sign has been locked by an admin! Please wait for them to start the game. 
+    @player &7(If you believe this to be a mistake, contact an nbp creator (hybyrn, MeddleLyn, goomyii))
+    @return
+@fi
+
 @if (nbparty::currentGame.game_active)
     @console /execute in minecraft:theta run playsound minecraft:entity.villager.no master {{player.string()}} ~ ~ ~ 1.0 1.27
     @if nbparty::currentGame.players.length() == 0

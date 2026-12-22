@@ -1,0 +1,57 @@
+# Namespace import should be ran first, the death region should be setup, then this should be ran.
+@fast
+
+@define String join_script = "https://paste.minr.org/ijazomayal"
+@define String start_script = "https://paste.minr.org/qadanikowe"
+@define String easy_mode_script = "https://paste.minr.org/adecakewus"
+@define String normal_mode_script = "https://paste.minr.org/qitafaqonu"
+@define String evil_mode_script = "https://paste.minr.org/ihidokamaf"
+@define String stats_script = "https://paste.minr.org/odimiribax"
+
+@define String end_game_script = "https://paste.minr.org/iguweqiwaq"
+@define String admin_start_script = "https://paste.minr.org/iseviduzuy"
+@define String lock_start_script = "https://paste.minr.org/nozexezari"
+@define String set_player_stats_script = "https://paste.minr.org/nizecuhawu"
+
+@define String death_region_script = "https://paste.minr.org/agukaxagah"
+
+# join signs
+# join sign near spawn
+@command /s i i -659 162 -735 Theta {{join_script}}
+# join sign at booth
+@command /s i i -688 150 -756 Theta {{join_script}}
+
+# start signs
+# start sign at spawn
+@command /s i i -657 162 -735 Theta {{start_script}}
+# start sign at booth
+@command /s i i -689 150 -756 Theta {{start_script}}
+
+# easy mode select
+@command /s i i -653 162 -730 Theta {{easy_mode_script}}
+
+# normal mode select
+@command /s i i -654 162 -730 Theta {{normal_mode_script}}
+
+# evil mode select
+@command /s i i -655 162 -730 Theta {{evil_mode_script}}
+
+# stat select
+# lower floor near leaderboards
+@command /s i i -707 148 -709 Theta {{stats_script}}
+@command /s i i -670 148 -756 Theta {{stats_script}}
+@command /s i i -707 148 -756 Theta {{stats_script}}
+
+# end game 
+@command /s i i -647 163 -735 Theta {{end_game_script}}
+
+# admin start 
+@command /s i i -646 163 -735 Theta {{admin_start_script}}
+
+# start sign lock 
+@command /s i i -645 163 -735 Theta {{lock_start_script}}
+
+# set player stats 
+@command /s i i -647 162 -735 Theta {{set_player_stats_script}}
+
+@command /s i a Theta nbpdeath {{death_region_script}}

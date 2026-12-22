@@ -1,4 +1,4 @@
-# constructor Stage(Int x1, Int z1, Int x2, Int z2, Int y, String stage_name, String creator_names)
+# constructor Stage(Int x1, Int z1, Int x2, Int z2, Int y, String stage_name, String creator_names, String flavor_text)
 @fast
 
 @var this.x1 = x1
@@ -8,6 +8,7 @@
 @var this.y = y
 @var this.stage_name = stage_name
 @var this.creator_names = creator_names
+@var this.flavor_text = flavor_text
 
 @define Block currentBlock
 @var this.used_blocks = String[]

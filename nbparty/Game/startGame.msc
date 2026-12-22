@@ -25,7 +25,7 @@
 
 # save list of players in game for leaderboard update (deep copy)
 @for Int i in list::range(0, this.players.length())
-    @var this.persistent_players.append(this.players[i])
+    @var this.persistent_players.append(Player(this.players[i]))
 @done
 
 @var this.determineIfStatsValid()

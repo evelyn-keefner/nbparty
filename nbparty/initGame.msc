@@ -1,3 +1,3 @@
 @fast
 
-@var nbparty::currentGame = nbparty::Game(9997, 87, 10060, 10028, 97, 10091, 10, nbparty::stages, nbparty::evil_stages, nbparty::neutral_stage, nbparty::leaderboards)
+@var nbparty::currentGame = nbparty::Game(-704 ,146 ,-748, -673, 158, -717, 35, nbparty::stages, nbparty::evil_stages, nbparty::neutral_stage, nbparty::leaderboards)

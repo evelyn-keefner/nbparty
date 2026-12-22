@@ -1,0 +1,4 @@
+# set_player_stats(Block block, Player player)
+@fast
+
+@var nbparty::set_player_stats_implementation(block, player)

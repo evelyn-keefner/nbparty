@@ -9,4 +9,8 @@
     @fi
 @done
 
+@bypass /execute as {{player}} run title @s actionbar {{slytools::convertTextToTellraw("&a&lRefreshing Stats!")}}
+@bypass /execute as {{player}} run playsound minecraft:entity.experience_orb.pickup master @s
+
+@bypass /swing {{player}} mainhand
 @var this.updateAndDrawLeaderboard(current_display, player, current_display.current_mode_index, current_display.current_stat_index)

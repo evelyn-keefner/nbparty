@@ -2,12 +2,15 @@
 
 @player [nbparty] initializing stages
 @var nbparty::initStages()
+@var nbparty::initStages2()
 
 @player [nbparty] initializing challenge stages
 @var nbparty::initChallengeStages()
+@var nbparty::initChallengeStages2()
 
 @player [nbparty] initializing evil stages
 @var nbparty::initEvilStages()
+@var nbparty::initEvilStages2()
 
 @player [nbparty] initializing neutral stage
 @var nbparty::initNeutralStage()
@@ -21,5 +24,8 @@
 # game should be initialized last as it relies on initStages(), initNeutralStage()
 @player [nbparty] initializing game object
 @var nbparty::initGame()
+
+@player [nbparty] importing interact & area scripts
+@var nbparty::big_evil_import_function()
 
 @player [nbparty] __init__ completed.

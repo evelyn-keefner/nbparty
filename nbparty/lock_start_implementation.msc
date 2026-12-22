@@ -1,0 +1,13 @@
+# lock_start_implementation(Block block, Player player)
+@fast 
+
+@var nbparty::start_sign_locked = !nbparty::start_sign_locked
+
+@if (nbparty::start_sign_locked)
+    @player [nbp] Start sign locked! Please use the admin start sign to start the game.
+    @player &7(Be warned! If you start the game with the admin start sign, ensure you do not disconnect from the server until the game is finished!)
+    @bypass /execute as @s run playsound minecraft:block.trial_spawner.close_shutter master @s
+@else
+    @player [nbp] Start sign unlocked! 
+    @bypass /execute as @s run playsound minecraft:block.trial_spawner.open_shutter master @s
+@fi

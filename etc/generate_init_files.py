@@ -5,14 +5,28 @@ INIT_FILES = ["initStages.msc", "initChallengeStages.msc", "initEvilStages.msc"]
 ADMINS = [
     "jasmine476",
     "andrewforreal",
-    "wavelyte"
+    "wavelyte",
+    "Ajdj123321",
+    "rebplane",
+    "Visuumii",
+    "Tetration",
+    "rmanimal",
+    "chayos",
+    "ManWithRaft",
+    "c_dric",
+    "Alphaesia",
+    "samurai_worf",
+    "TheHexer",
+    "TheHexer (Model)"
 ]
 
 MODS = [
     "kittycatelite",
     "egabbac",
     "zhar",
-    "facecat1"
+    "facecat1",
+    "lomour",
+    "lemdkaru"
 ]
 
 GREENS = [
@@ -22,16 +36,91 @@ GREENS = [
     "ssteppy",
     "JM4s",
     "rypho_",
-    "lefty3",
     "noobgamerz",
     "JK_Extreme",
     "Solawr",
     "natcrackers",
     "Heeshh",
-    "AgentOtter",
+    "An_Otter_",
     "Xanthous7",
     "boger704",
-    "SobbingGhost"
+    "SobbingGhost",
+    "Creeel",
+    "aTree",
+    "zachsaccount",
+    "rockinranger56",
+    "Half_Liquid",
+    "Dr_Paz",
+    "The_Zakster",
+    "buhndle",
+    "bigbricks_",
+    "fruitlukes",
+    "Heesh",
+    "coolkane8",
+    "Alastito",
+    "7sake",
+    "The_Ore",
+    "PicklesandRanch",
+    "InsideJokez",
+    "bin200",
+    "LobitoGG_",
+    "BTJRedwing",
+    "Snake_Crumble",
+    "ArcheonX",
+    "LunaRainsALot",
+    "tonyisanegg",
+    "Izanion",
+    "Staraval",
+    "machl0",
+    "Jeysunn",
+    "boger704",
+    "busymeowing",
+    "PartyFreak4Ever",
+    "TheForsakenFurby",
+    "fzzla",
+    "Lio3",
+    "swifph",
+    "Jabe_Jabe",
+    "v0807",
+    "AuraDemons",
+    "Bird_Obsession",
+    "Hexxii",
+    "0emi",
+    "zizou22",
+    "Lennerd07",
+    "W1zzy2",
+    "SeanoTM",
+    "johnplumber",
+    "jaedso",
+    "PikaPower97",
+    "Merchxnt538",
+    "Nr1Stardust",
+    "Camena_",
+    "Lurtinlur",
+    "bananamath",
+    "masrock9",
+    "SeaAre",
+    "RYgamer1",
+    "ashbrews",
+    "Logwormy",
+    "Sphere1",
+    "Lagbolo",
+    "theredpro",
+    "DarkHawkEyes",
+    "wbrm",
+    "Emxtion",
+    "Ferbing",
+    "Endibee",
+    "M4RK0S",
+    "opik8"
+]
+
+BLUES = [
+    "BeboBoba"
+]
+
+WHITES = [
+    "Scruh"
 ]
 
 def clean_exit(code):
@@ -147,7 +236,7 @@ def validateStageData(stage_data) -> bool:
     return True
 
 # [x1, y1, z1, x2, y2, z2, gap]
-def promptStackInitFile() -> []:
+def promptStackInitFile():
     stage_data = []
     prompts = [
         "x1",
@@ -233,9 +322,13 @@ def getPlayerNameWithCode(name):
         return "&2" + name
 
     if name in GREENS:
-        if name == "lefty3":
-            return "&alefty³"
         return "&a" + name
+
+    if name in BLUES:
+        return "&b" + name
+
+    if name in WHITES:
+        return "&f" + name
 
     return ""
 
@@ -249,7 +342,7 @@ def getCreatorList(player_names):
             temp = getPlayerNameWithCode(player_name)
             if temp == "":
                 return ""
-            creator_list += "and " + temp
+            creator_list += "&rand " + temp
         elif i == len(player_names) - 2:
             temp = getPlayerNameWithCode(player_name)
             if temp == "":
@@ -291,11 +384,11 @@ def appendStages(filename, stage_data):
         creator_names = promptCreatorNames(y)
 
         if "challenge" in filename.lower():
-            f.write(f"@var nbparty::challenge_stages.append(nbparty::Stage({x1}, {z1}, {x2}, {z2}, {y}, \"{stage_name}\", \"{creator_names}\"))\n")
+            f.write(f"@var nbparty::challenge_stages.append(nbparty::Stage({x1}, {z1}, {x2}, {z2}, {y}, \"{stage_name}\", \"{creator_names}\", \"\"))\n")
         elif "evil" in filename.lower():
-            f.write(f"@var nbparty::evil_stages.append(nbparty::Stage({x1}, {z1}, {x2}, {z2}, {y}, \"{stage_name}\", \"{creator_names}\"))\n")
+            f.write(f"@var nbparty::evil_stages.append(nbparty::Stage({x1}, {z1}, {x2}, {z2}, {y}, \"{stage_name}\", \"{creator_names}\", \"\"))\n")
         else:
-            f.write(f"@var nbparty::stages.append(nbparty::Stage({x1}, {z1}, {x2}, {z2}, {y}, \"{stage_name}\", \"{creator_names}\"))\n")
+            f.write(f"@var nbparty::stages.append(nbparty::Stage({x1}, {z1}, {x2}, {z2}, {y}, \"{stage_name}\", \"{creator_names}\", \"\"))\n")
     f.close()
 
 def promptFileCreationConfirmation():

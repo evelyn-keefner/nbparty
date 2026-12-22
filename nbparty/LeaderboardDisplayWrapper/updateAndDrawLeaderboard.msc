@@ -7,14 +7,20 @@
 @define Double current_player_stat
 @define String title_text = ""
 @define String leaderboard_text = ""
+@define String player_text = ""
 
 @if (mode == 0)
-    @var title_text += "Easy Mode: "
+    @var title_text += "&a&lEasy Mode: "
+    @bypass /data merge entity {{leaderboard.mode_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/lime_wool'}}
 @elseif (mode == 1)
-    @var title_text += "Normal Mode: "
+    @var title_text += "&e&lNormal Mode: "
+    @bypass /data merge entity {{leaderboard.mode_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/yellow_wool'}}
 @elseif (mode == 2)
-    @var title_text += "Evil Mode: "
+    @var title_text += "&4&lEvil Mode: "
+    @bypass /data merge entity {{leaderboard.mode_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/red_wool'}}
 @fi
+
+@var title_text += "&r"
 
 @if (player_list.length() < 10)
     @var player_list_length =  player_list.length()
@@ -23,45 +29,66 @@
 @fi
 
 @if (stat == 0)
-    @var title_text += "Deaths"
+    @var title_text += "&4Deaths"
     @for Int i in list::range(0, player_list_length)
         @var parallel_stat_list.append(math::roundToPlaces(Double(nbparty::deaths[player_list[i]][mode]), 0))
     @done
     @var current_player_stat = math::roundToPlaces(Double(nbparty::deaths[player][mode]), 0)
+    @bypass /data merge entity {{leaderboard.stat_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/red_wool'}}
 @elseif (stat == 1)
-    @var title_text += "Stages Passed"
+    @var title_text += "&7Stages Passed"
     @for Int i in list::range(0, player_list_length)
         @var parallel_stat_list.append(math::roundToPlaces(Double(nbparty::stages_passed[player_list[i]][mode]), 0))
     @done
     @var current_player_stat = math::roundToPlaces(Double(nbparty::stages_passed[player][mode]), 0)
+    @bypass /data merge entity {{leaderboard.stat_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/light_gray_wool'}}
 @elseif (stat == 2)
-    @var title_text += "Highest Stage Reached"
+    @var title_text += "&aHighest Stage Reached"
     @for Int i in list::range(0, player_list_length)
         @var parallel_stat_list.append(math::roundToPlaces(Double(nbparty::highest_stage[player_list[i]][mode]), 0))
     @done
     @var current_player_stat = math::roundToPlaces(Double(nbparty::highest_stage[player][mode]), 0)
+    @bypass /data merge entity {{leaderboard.stat_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/lime_wool'}}
 @elseif (stat == 3)
-    @var title_text += "Wins"
+    @var title_text += "&eWins"
     @for Int i in list::range(0, player_list_length)
         @var parallel_stat_list.append(math::roundToPlaces(Double(nbparty::wins[player_list[i]][mode]), 0))
     @done
     @var current_player_stat = math::roundToPlaces(Double(nbparty::wins[player][mode]), 0)
+    @bypass /data merge entity {{leaderboard.stat_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/yellow_wool'}}
 @elseif (stat == 4)
-    @var title_text += "Average Rounds Survived"
+    @var title_text += "&5Average Rounds Survived"
     @for Int i in list::range(0, player_list_length)
         @var parallel_stat_list.append(math::roundToPlaces(nbparty::average_rounds_survived[player_list[i]][mode], 2))
     @done
     @var current_player_stat = math::roundToPlaces(Double(nbparty::average_rounds_survived[player][mode]), 2)
+    @bypass /data merge entity {{leaderboard.stat_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/purple_wool'}}
 @fi
 
 @for Int i in list::range(0, 10)
     @if ((i + 1) > player_list_length)
-        @var leaderboard_text += "{{i + 1}}. " + "\n"
+        # literally do nothing
     @else
-        @var leaderboard_text += "{{i + 1}}. {{player_list[i]}} - {{parallel_stat_list[i]}}" + "\n"
+        @if (i == 0)
+            @var leaderboard_text += "&6"
+        @elseif (i == 1)
+            @var leaderboard_text += "&v"
+        @elseif (i == 2)
+            @var leaderboard_text += "&h"
+        @else
+            @var leaderboard_text += "&r"
+        @fi
+
+        @var leaderboard_text += "{{i + 1}}. {{player_list[i]}} - {{parallel_stat_list[i]}}"
+    @fi
+
+    @if (i < 9)
+        @var leaderboard_text += "\n"
     @fi
 @done
-@var leaderboard_text += "\n" + "{{player}} - {{current_player_stat}}"
 
-@bypass /data modify entity {{leaderboard.leaderboard_title_text_display.getUniqueId()}} text set value {"text":"{{title_text}}"}
-@bypass /data modify entity {{leaderboard.main_text_display.getUniqueId()}} text set value {"text":"{{leaderboard_text}}"}
+@var player_text += "&7{{player}} - {{current_player_stat}}"
+
+@bypass /data modify entity {{leaderboard.leaderboard_title_text_display.getUniqueId()}} text set value {{slytools::convertTextToTellraw(title_text)}}
+@bypass /data modify entity {{leaderboard.main_text_display.getUniqueId()}} text set value {{slytools::convertTextToTellraw(leaderboard_text)}}
+@bypass /data modify entity {{leaderboard.player_text_display.getUniqueId()}} text set value {{slytools::convertTextToTellraw(player_text)}}

@@ -11,4 +11,16 @@
 
 @var current_display.current_mode_index = (current_display.current_mode_index + 1) % 3
 
+@if (current_display.current_mode_index == 0)
+    @bypass /execute as {{player}} run title @s actionbar {{slytools::convertTextToTellraw("&f&lShowing &a&lEasy Mode &f&lstats!")}}
+    @bypass /execute as {{player}} run playsound minecraft:item.armor.equip_nautilus master @s
+@elseif (current_display.current_mode_index == 1)
+    @bypass /execute as {{player}} run title @s actionbar {{slytools::convertTextToTellraw("&f&lShowing &e&lNormal Mode &f&lstats!")}}
+    @bypass /execute as {{player}} run playsound minecraft:item.armor.equip_nautilus master @s
+@elseif (current_display.current_mode_index == 2)
+    @bypass /execute as {{player}} run title @s actionbar {{slytools::convertTextToTellraw("&f&lShowing &4&lEvil Mode &f&lstats!")}}
+    @bypass /execute as {{player}} run playsound minecraft:item.armor.equip_nautilus master @s
+@fi
+
+@bypass /swing {{player}} mainhand
 @var this.updateAndDrawLeaderboard(current_display, player, current_display.current_mode_index, current_display.current_stat_index)

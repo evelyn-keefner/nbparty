@@ -1,0 +1,4 @@
+# lock_start(Block block, Player player)
+@fast
+
+@var nbparty::lock_start_implementation(block, player)

@@ -14,18 +14,21 @@
     relative Int[] wins = Int[0, 0, 0]
     relative Double[] average_rounds_survived = Double[0D, 0D, 0D]
 
+    Boolean start_sign_locked = false
+
     # setup functions (manually edit before running)
     __init__()
     initStages()
+    initStages2()
     initChallengeStages()
+    initChallengeStages2()
     initEvilStages()
+    initEvilStages2()
     initNeutralStage()
     initLeaderboards()
     initLeaderboardDisplays()
     initGame()
-
-    # purely for reference, death region needs to be setup by admin
-    initAreas()
+    big_evil_import_function()
 
     # interact scripts
     join(Block block, Player player)
@@ -37,6 +40,9 @@
     
     # admin room
     end(Block block, Player player)
+    admin_start(Block block, Player player)
+    lock_start(Block block, Player player)
+    set_player_stats(Block block, Player player)
 
     # interact functions (interact script implementations)
     joinGame(Block block, Player player)
@@ -48,6 +54,9 @@
 
     # admin room
     endGame(Block block, Player player)
+    admin_start_implementation(Block block, Player player)
+    lock_start_implementation(Block block, Player player)
+    set_player_stats_implementation(Block block, Player player)
 
     # area scripts
     deathRegionArea(Player player)
@@ -69,6 +78,7 @@
         Int y
         String stage_name
         String creator_names
+        String flavor_text
 
         # used_blocks built from line of blocks physically placed in world next to stage on the (x1 - 1) row spanning z1 to z2
         String[] used_blocks
@@ -78,7 +88,7 @@
 
         # Default constructor
         Stage(Int x1, Int z1, Int x2, Int z2, Int y)
-        Stage(Int x1, Int z1, Int x2, Int z2, Int y, String stage_name, String creator_names)
+        Stage(Int x1, Int z1, Int x2, Int z2, Int y, String stage_name, String creator_names, String flavor_text)
         
         # Sets chosen_block to random block in used_blocks
         chooseRandomBlock()
@@ -111,7 +121,7 @@
         # player list for game logic
         String[] players
         # used to know which players to check when updating leaderboards
-        String[] persistent_players
+        Player[] persistent_players
         # track all players who died on a stage to allow proper ties that aren't tick perfect
         String[] to_be_eliminated_players
         # current randomly selected stage
@@ -228,7 +238,7 @@
 
         # stats
         Int getIndexFromCurrentMode()
-        updateLeaderboard(String player_name, Int mode_index, Int stat_type)
+        updateLeaderboard(Player player, Int mode_index, Int stat_type)
         updateLeaderboards()
     @endclass
 
@@ -275,6 +285,7 @@
         Int current_stat_index
         Entity leaderboard_title_text_display
         Entity main_text_display
+        Entity player_text_display
 
         Entity mode_switcher_text_display
         Entity mode_switcher_interaction

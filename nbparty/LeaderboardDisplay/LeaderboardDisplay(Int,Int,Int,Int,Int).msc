@@ -19,21 +19,28 @@
 
 # leaderboard title
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 @player [nbparty] summoning leaderboard title
-@bypass /execute in minecraft:theta run summon minecraft:text_display {{x}} {{y + 4}} {{z}} {billboard:"fixed",text:["LEADERBOARD"],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+@bypass /execute in minecraft:theta run summon minecraft:text_display {{x}} {{y + 4.25}} {{z}} {line_width:100,billboard:"fixed",text:["LEADERBOARD"],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.leaderboard_title_text_display = Entity(entity_UUID)
 
 # actual leaderboard w names
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 @player [nbparty] summoning leaderboard text display
-@bypass /execute in minecraft:theta run summon minecraft:text_display {{x}} {{y + 0.8}} {{z}} {billboard:"fixed",text:[""],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+@bypass /execute in minecraft:theta run summon minecraft:text_display {{x}} {{y + 1.5}} {{z}} {alignment:"left",line_width:175,billboard:"fixed",text:[""],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.main_text_display = Entity(entity_UUID)
+
+# player text display
+@var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
+@var entity_UUID = pazutils::ints2uuid(iUUID)
+@player [nbparty] summoning player text display
+@bypass /execute in minecraft:theta run summon minecraft:text_display {{x}} {{y + 1}} {{z}} {line_width:175,billboard:"fixed",text:[""],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+@var this.player_text_display = Entity(entity_UUID)
 
 # mode switcher button text
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 # place mode button to the left of center
 @if (yaw == 0)
     @var adjusted_x = x - 1
@@ -45,37 +52,38 @@
     @var adjusted_x = x + 1
 @fi
 @player [nbparty] summoning mode button text display
-@bypass /execute in minecraft:theta run summon minecraft:text_display {{adjusted_x}} {{y}} {{adjusted_z}} {billboard:"fixed",text:["M"],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+@bypass /execute in minecraft:theta run summon text_display {{adjusted_x}} {{y + 0.5}} {{adjusted_z}} {billboard:"fixed",Rotation:[{{yaw}}F,{{pitch}}F],background:0,transformation:[2.0,0,0,-0.05,0,2.0,0,-0.3,0,0,0.5,0,0,0,0,1],data:{sprite_size:[16,16]},text:{atlas:'blocks',sprite:'block/white_wool'},UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+# @bypass /execute in minecraft:theta run summon minecraft:text_display {{adjusted_x}} {{y}} {{adjusted_z}} {billboard:"fixed",text:["M"],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.mode_switcher_text_display = Entity(entity_UUID)
 
 # mode switcher interation entity
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 @player [nbparty] summoning mode switcher interactiton
-@bypass /execute in minecraft:theta run summon minecraft:interaction {{adjusted_x}} {{y}} {{adjusted_z}} {width:0.5f,height:0.5f,UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+@bypass /execute in minecraft:theta run summon minecraft:interaction {{adjusted_x}} {{y + 0.25}} {{adjusted_z}} {width:0.5f,height:0.5f,UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.mode_switcher_interaction = Entity(entity_UUID)
 @player [nbparty] importing mode switcher script to interaction entity
 @command /s i e {{entity_UUID}} {{mode_switcher_script}}
 
 # refresh leaderboard button text
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 @player [nbparty] summoning refresh button text display
-@bypass /execute in minecraft:theta run summon minecraft:text_display {{x}} {{y}} {{z}} {billboard:"fixed",text:["R"],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+@bypass /execute in minecraft:theta run summon text_display {{x}} {{y + 0.5}} {{z}} {billboard:"fixed",Rotation:[{{yaw}}F,{{pitch}}F],background:0,transformation:[2.0,0,0,-0.05,0,2.0,0,-0.3,0,0,0.5,0,0,0,0,1],data:{sprite_size:[16,16]},text:{atlas:'particles',sprite:'glint'},UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.refresh_text_display = Entity(entity_UUID)
 
 # refresh leaderboard interaction entity
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 @player [nbparty] summoning refresh button interaction
-@bypass /execute in minecraft:theta run summon minecraft:interaction {{x}} {{y}} {{z}} {width:0.5f,height:0.5f,UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+@bypass /execute in minecraft:theta run summon minecraft:interaction {{x}} {{y + 0.25}} {{z}} {width:0.5f,height:0.5f,UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.refresh_interaction = Entity(entity_UUID)
 @player [nbparty] importing refresh script to interaction entity
 @command /s i e {{entity_UUID}} {{refresh_script}}
 
 # stat switcher button text
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 # place mode button to the right of center
 @if (yaw == 0)
     @var adjusted_x = x + 1
@@ -87,14 +95,15 @@
     @var adjusted_x = x - 1
 @fi
 @player [nbparty] summoning stat switcher button text display
-@bypass /execute in minecraft:theta run summon minecraft:text_display {{adjusted_x}} {{y}} {{adjusted_z}} {billboard:"fixed",text:["S"],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+@bypass /execute in minecraft:theta run summon text_display {{adjusted_x}} {{y + 0.5}} {{adjusted_z}} {billboard:"fixed",Rotation:[{{yaw}}F,{{pitch}}F],background:0,transformation:[2.0,0,0,-0.05,0,2.0,0,-0.3,0,0,0.5,0,0,0,0,1],data:{sprite_size:[16,16]},text:{atlas:'blocks',sprite:'block/white_wool'},UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+# @bypass /execute in minecraft:theta run summon minecraft:text_display {{adjusted_x}} {{y}} {{adjusted_z}} {billboard:"fixed",text:["S"],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.stat_switcher_text_display = Entity(entity_UUID)
 
 # stat switcher interaction entity
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 @player [nbparty] summoning stat switcher button interaction
-@bypass /execute in minecraft:theta run summon minecraft:interaction {{adjusted_x}} {{y}} {{adjusted_z}} {width:0.5f,height:0.5f,UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+@bypass /execute in minecraft:theta run summon minecraft:interaction {{adjusted_x}} {{y + 0.25}} {{adjusted_z}} {width:0.5f,height:0.5f,UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.stat_switcher_interaction = Entity(entity_UUID)
 @player [nbparty] importing stat switcher script to interaction entity
 @command /s i e {{entity_UUID}} {{stat_switcher_script}}
