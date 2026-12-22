@@ -19,21 +19,21 @@
 
 # leaderboard title
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 @player [nbparty] summoning leaderboard title
 @bypass /execute in minecraft:theta run summon minecraft:text_display {{x}} {{y + 4}} {{z}} {billboard:"fixed",text:["LEADERBOARD"],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.leaderboard_title_text_display = Entity(entity_UUID)
 
 # actual leaderboard w names
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 @player [nbparty] summoning leaderboard text display
 @bypass /execute in minecraft:theta run summon minecraft:text_display {{x}} {{y + 0.8}} {{z}} {billboard:"fixed",text:[""],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.main_text_display = Entity(entity_UUID)
 
 # mode switcher button text
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 # place mode button to the left of center
 @if (yaw == 0)
     @var adjusted_x = x - 1
@@ -50,7 +50,7 @@
 
 # mode switcher interation entity
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 @player [nbparty] summoning mode switcher interactiton
 @bypass /execute in minecraft:theta run summon minecraft:interaction {{adjusted_x}} {{y}} {{adjusted_z}} {width:0.5f,height:0.5f,UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.mode_switcher_interaction = Entity(entity_UUID)
@@ -59,14 +59,14 @@
 
 # refresh leaderboard button text
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 @player [nbparty] summoning refresh button text display
 @bypass /execute in minecraft:theta run summon minecraft:text_display {{x}} {{y}} {{z}} {billboard:"fixed",text:["R"],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.refresh_text_display = Entity(entity_UUID)
 
 # refresh leaderboard interaction entity
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 @player [nbparty] summoning refresh button interaction
 @bypass /execute in minecraft:theta run summon minecraft:interaction {{x}} {{y}} {{z}} {width:0.5f,height:0.5f,UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.refresh_interaction = Entity(entity_UUID)
@@ -75,7 +75,7 @@
 
 # stat switcher button text
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 # place mode button to the right of center
 @if (yaw == 0)
     @var adjusted_x = x + 1
@@ -92,7 +92,7 @@
 
 # stat switcher interaction entity
 @var iUUID = Int[math::randomInt(), math::randomInt(), math::randomInt(), math::randomInt()]
-@var entity_UUID = aktools::integer_list_to_uuid(iUUID)
+@var entity_UUID = pazutils::ints2uuid(iUUID)
 @player [nbparty] summoning stat switcher button interaction
 @bypass /execute in minecraft:theta run summon minecraft:interaction {{adjusted_x}} {{y}} {{adjusted_z}} {width:0.5f,height:0.5f,UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
 @var this.stat_switcher_interaction = Entity(entity_UUID)
