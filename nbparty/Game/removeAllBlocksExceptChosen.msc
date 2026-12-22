@@ -5,5 +5,4 @@
 
 # second coordinate uses the same y value, stage is flat
 @console /execute in minecraft:theta run fill {{this.x}} {{this.y}} {{this.z}} {{this.xend}} {{this.y}} {{this.zend}} minecraft:air
-@console /execute in minecraft:theta run clone {{this.current_stage.x1}} {{this.current_stage.y}} {{this.current_stage.z1}} {{this.current_stage.x2}} {{this.current_stage.y}} {{this.current_stage.z2}} {{this.x}} {{this.y}} {{this.z}} filtered {{this.current_stage.chosen_block}}
-
+@console /execute in minecraft:theta run clone {{this.current_stage.x1}} {{this.current_stage.y}} {{this.current_stage.z1}} {{this.current_stage.x2}} {{this.current_stage.y}} {{this.current_stage.z2}} {{this.x}} {{this.y}} {{this.z}} strict filtered {{this.current_stage.chosen_block}}
