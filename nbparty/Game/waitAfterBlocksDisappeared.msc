@@ -1,6 +1,6 @@
 # method Boolean waitAfterBlocksDisappeared()
 
-@var this.setupBossbar("&l&0PAUSE", "white", 100)
+@var this.setupBossbar("&8&lPAUSE", "white", 100)
 
 # 5s
 @for Int i in list::range(0, 100)

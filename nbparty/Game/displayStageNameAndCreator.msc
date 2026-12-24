@@ -1,8 +1,8 @@
 # method displayStageNameAndCreator()
-@var this.messagePlayersOnStage("&m&8----------------------------")
-@var this.messagePlayersOnStage("{{this.current_stage.stage_name}}")
-@var this.messagePlayersOnStage("{{this.current_stage.creator_names}}")
-@var this.messagePlayersOnStage("{{this.current_stage.flavor_text}}")
-@var this.messagePlayersOnStage("&m&8----------------------------")
+@var this.messageAllPlayers("&m&8----------------------------")
+@var this.messageAllPlayers("{{this.current_stage.stage_name}}")
+@var this.messageAllPlayers("{{this.current_stage.creator_names}}")
+@var this.messageAllPlayers("{{this.current_stage.flavor_text}}")
+@var this.messageAllPlayers("&m&8----------------------------")
 
 # @var this.messagePlayersOnStage("{{this.current_stage.stage_name}} &rby {{this.current_stage.creator_names}}")

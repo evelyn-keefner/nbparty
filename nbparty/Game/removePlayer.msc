@@ -4,4 +4,7 @@
 @define Int removeIndex = this.players.find(player_name)
 @var this.players.remove(removeIndex)
 @var this.updatePlayerListDisplays()
-@bypass /bossbar remove {{"nbparty" + Player(player_name).getUniqueId()}}
+
+@if (Player(player_name) != null)
+    @bypass /bossbar remove {{"nbparty" + Player(player_name).getUniqueId()}}
+@fi
