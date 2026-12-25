@@ -1,5 +1,5 @@
 @fast
-@var this.messageAllPlayers("The party is over now.")
+@var this.messageAllPlayers("&b&l[&a&lN&d&lB&c&lP&b&l] &f&oThe party is over now. GG!")
 @var this.resetStage()
 @var this.updateLeaderboards()
 

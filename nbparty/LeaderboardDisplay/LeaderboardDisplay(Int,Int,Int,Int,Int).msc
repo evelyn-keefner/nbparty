@@ -22,6 +22,7 @@
 @var entity_UUID = pazutils::ints2uuid(iUUID)
 @player [nbparty] summoning leaderboard title
 @bypass /execute in minecraft:theta run summon minecraft:text_display {{x}} {{y + 4.25}} {{z}} {line_width:100,billboard:"fixed",text:["LEADERBOARD"],Rotation:[{{yaw}}F,{{pitch}}F],UUID:[I;{{iUUID[0]}},{{iUUID[1]}},{{iUUID[2]}},{{iUUID[3]}}]}
+@bypass /data modify entity {{entity_UUID}} text set value {{slytools::convertTextToTellraw("&b&l[&a&lN&d&lB&c&lP&b&l] &b&lLEADERBOARD")}}
 @var this.leaderboard_title_text_display = Entity(entity_UUID)
 
 # actual leaderboard w names

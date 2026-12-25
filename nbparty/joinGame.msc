@@ -7,19 +7,19 @@
 
 @if nbparty::currentGame.start_game_check
     @bypass /playsound minecraft:entity.villager.no master {{player.string()}} ~ ~ ~ 1.0 1.27
-    @player [Not Block Party] You can't join or leave while the game is starting!
+    @player &b&l[&a&lN&d&lB&c&lP&b&l] &f&oYou can't join or leave while the game is starting!
 @elseif !nbparty::currentGame.game_active
     @if nbparty::currentGame.players.contains(player_name)
         @define Int removeIndex = nbparty::currentGame.players.find(player_name)
         @var nbparty::currentGame.players.remove(removeIndex)
         @bypass /playsound item.armor.equip_generic master {{player_name}} ~ ~ ~ 1.0 0.85
-        @player [Not Block Party] Successfully left the game!
+        @player &b&l[&a&lN&d&lB&c&lP&b&l] &f&oSuccessfully left the game!
         @var nbparty::currentGame.addTextDisplayToListFromJoinSign(block)
         @var nbparty::currentGame.updatePlayerListDisplays()
     @else
         @var nbparty::currentGame.players.append(player_name)
         @bypass /playsound item.armor.equip_generic master {{player_name}} ~ ~ ~ 1.0 0.85
-        @player [Not Block Party] Successfully joined the game! To leave, click sign again.
+        @player &b&l[&a&lN&d&lB&c&lP&b&l] &f&oSuccessfully joined the game! To leave, click sign again.
         @var nbparty::currentGame.addTextDisplayToListFromJoinSign(block)
         @var nbparty::currentGame.updatePlayerListDisplays()
     @fi
@@ -28,5 +28,5 @@
         @var nbparty::currentGame.endGame()
     @fi
     @bypass /playsound minecraft:entity.villager.no master {{player.string()}} ~ ~ ~ 1.0 1.27
-    @player [Not Block Party] Cannot join game while game is in progress!
+    @player &b&l[&a&lN&d&lB&c&lP&b&l] &f&oCannot join game while game is in progress!
 @fi

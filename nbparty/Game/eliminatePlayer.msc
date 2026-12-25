@@ -2,7 +2,7 @@
 @fast
 
 @if this.players.contains(player_name)
-    @var this.messagePlayersOnStage("&z{{player_name}} is eliminated!")
+    @var this.messageAllPlayers("&b&l[&a&lN&d&lB&c&lP&b&l] &c&o{{player_name}} is eliminated!")
 
     # update stats
     @if this.stats_valid

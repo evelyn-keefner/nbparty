@@ -5,22 +5,22 @@
 @for Int i in list::range(0, 80)
     @if this.start_game_check
         @if i == 0
-            @var this.messageAllPlayers("[Not Block Party] Starting Game in:")
+            @var this.messageAllPlayers("&b&l[&a&lN&d&lB&c&lP&b&l] &f&oStarting Game in:")
         @fi
 
         @if i == 20
             @var this.playSoundToAllPlayers("minecraft:entity.experience_orb.pickup", "1.0", "1.0")
-            @var this.messageAllPlayers("[Not Block Party] 3")
+            @var this.messageAllPlayers("&b&l[&a&lN&d&lB&c&lP&b&l] &c&l3")
         @fi
 
         @if i == 40
             @var this.playSoundToAllPlayers("minecraft:entity.experience_orb.pickup", "1.0", "1.0")
-            @var this.messageAllPlayers("[Not Block Party] 2")
+            @var this.messageAllPlayers("&b&l[&a&lN&d&lB&c&lP&b&l] &c&l2")
         @fi
 
         @if i == 60
             @var this.playSoundToAllPlayers("minecraft:entity.experience_orb.pickup", "1.0", "1.0")
-            @var this.messageAllPlayers("[Not Block Party] 1")
+            @var this.messageAllPlayers("&b&l[&a&lN&d&lB&c&lP&b&l] &c&l1")
         @fi
 
         @delay 1

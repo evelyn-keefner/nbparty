@@ -2,7 +2,7 @@
     @player [Not Block Party] There is a game currently running! Please wait until it is finished.
 @else
     @var nbparty::currentGame.normal_mode = true
-    @player [Not Block Party] &l&eNormal Mode Activated!
+    @player &b&l[&a&lN&d&lB&c&lP&b&l] &e&lNormal Mode &f&oactivated!
     @var nbparty::currentGame.easy_mode = false
     @var nbparty::currentGame.evil_mode = false
 @fi

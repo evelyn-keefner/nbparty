@@ -1,28 +1,31 @@
 @fast
 
 @bypass /playsound minecraft:block.note_block.pling master {{player.string()}} ~ ~ ~ 1.0 1.0
-@player --- Your Stats ---
 
-@player &l&aEasy Mode Stats:
-@player Deaths: {{nbparty::deaths[player][0]}}
-@player Rounds Passed: {{nbparty::stages_passed[player][0]}}
-@player Wins: {{nbparty::wins[player][0]}}
-@player  Highest Round Reached: {{nbparty::highest_stage[player][0]}}
-@player Average Rounds Survived: {{nbparty::average_rounds_survived[0]}}
-@player -----
+@player &b&l[&a&lN&d&lB&c&lP&b&l] &f&lYour Stats:
+@player 
 
-@player &l&eNormal Mode Stats:
-@player Deaths: {{nbparty::deaths[player][1]}}
-@player Rounds Passed: {{nbparty::stages_passed[player][1]}}
-@player Wins: {{nbparty::wins[player][1]}}
-@player  Highest Round Reached: {{nbparty::highest_stage[player][1]}}
-@player Average Rounds Survived: {{nbparty::average_rounds_survived[1]}}
-@player -----
+@player &8&m----------------------------
+@player &a&l&nEasy Mode Stats:
+@player &c&oDeaths: &f{{nbparty::deaths[player][0]}}
+@player &6&oRounds Passed: &f{{nbparty::stages_passed[player][0]}}
+@player &e&oHighest Round Reached: &f{{nbparty::highest_stage[player][0]}}
+@player &a&oWins: &f{{nbparty::wins[player][0]}}
+@player &b&oAverage Rounds Survived: &f{{nbparty::average_rounds_survived[0]}}
+@player &8&m----------------------------
 
-@player &l&4Evil Mode Stats:
-@player Deaths: {{nbparty::deaths[player][2]}}
-@player Rounds Passed: {{nbparty::stages_passed[player][2]}}
-@player Wins: {{nbparty::wins[player][2]}}
-@player  Highest Round Reached: {{nbparty::highest_stage[player][2]}}
-@player Average Rounds Survived: {{nbparty::average_rounds_survived[2]}}
-@player -----
+@player &e&l&nNormal Mode Stats:
+@player &c&oDeaths: &f{{nbparty::deaths[player][1]}}
+@player &6&oRounds Passed: &f{{nbparty::stages_passed[player][1]}}
+@player &e&oHighest Round Reached: &f{{nbparty::highest_stage[player][1]}}
+@player &a&oWins: &f{{nbparty::wins[player][1]}}
+@player &b&oAverage Rounds Survived: &f{{nbparty::average_rounds_survived[1]}}
+@player &8&m----------------------------
+
+@player &4&l&nEvil Mode Stats:
+@player &c&oDeaths: &f{{nbparty::deaths[player][2]}}
+@player &6&oRounds Passed: &f{{nbparty::stages_passed[player][2]}}
+@player &e&oHighest Round Reached: &f{{nbparty::highest_stage[player][2]}}
+@player &a&oWins: &f{{nbparty::wins[player][2]}}
+@player &b&oAverage Rounds Survived: &f{{nbparty::average_rounds_survived[2]}}
+@player &8&m----------------------------

@@ -5,14 +5,14 @@
 @if this.players.length() == 0
     # if game started with 0 players (dced)
     @if this.to_be_eliminated_players.length() == 0
-        @var this.messageAllPlayers("[Not Block Party] Game started with 0 players! Ending...")
+        @var this.messageAllPlayers("&b&l[&a&lN&d&lB&c&lP&b&l] &f&oGame started with 0 players! Ending...")
         @var this.game_active = false
         @return
     @fi
 
 
     @for String eliminated_player in this.to_be_eliminated_players
-        @var this.messageAllPlayers("[Not Block Party] {{eliminated_player}} wins. I guess.")
+        @var this.messageAllPlayers("&b&l[&a&lN&d&lB&c&lP&b&l] &d&l{{eliminated_player}} wins. &f&oI guess.")
 
         @if (this.stats_valid)
             @var nbparty::wins[Player(eliminated_player)][this.getIndexFromCurrentMode()] += 1

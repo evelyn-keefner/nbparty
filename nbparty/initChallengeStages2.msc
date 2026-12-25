@@ -17,7 +17,7 @@
 @var nbparty::challenge_stages.append(nbparty::Stage(-593, -767, -562, -736, 147, "&d&lLover", "&6Visuumii", "&7&oYou are Taylor Swift."))
 @var nbparty::challenge_stages.append(nbparty::Stage(-593, -767, -562, -736, 150, "&0&lHandful of Earth", "&6Visuumii", "&7&ome when i dont have a shovel :("))
 @var nbparty::challenge_stages.append(nbparty::Stage(-593, -767, -562, -736, 153, "&c&lForever Howlong", "&6Visuumii", "&7&oNancy Tries to Take the Night"))
-@var nbparty::challenge_stages.append(nbparty::Stage(-593, -767, -562, -736, 156, "&9&lSince I Left You", "&6Visuumii", "&7&l\"YESSSS I LOVE THE AVALANCHES EVERYONE HAS TO LISTEN TO THE AVALANCHES\" - hannah wavelyte"))
+@var nbparty::challenge_stages.append(nbparty::Stage(-593, -767, -562, -736, 156, "&9&lSince I Left You", "&6Visuumii", "&7&l'YESSSS I LOVE THE AVALANCHES EVERYONE HAS TO LISTEN TO THE AVALANCHES' - hannah wavelyte"))
 @var nbparty::challenge_stages.append(nbparty::Stage(-593, -767, -562, -736, 159, "&7&lMystic Familiar", "&6Visuumii", "&7&ofell into the ocean like a fricking LOSER"))
 @var nbparty::challenge_stages.append(nbparty::Stage(-593, -767, -562, -736, 162, "&2&lTheHexer shovelling salad into his face", "&6Visuumii &rand &6TheHexer (Model)", "&7&oThe Hexer"))
 @var nbparty::challenge_stages.append(nbparty::Stage(-593, -767, -562, -736, 165, "&2&lJerma985 grazing", "&6Visuumii", "&7&ohttps://jerma-lore.fandom.com/wiki/Jerma985"))

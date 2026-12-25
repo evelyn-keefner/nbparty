@@ -10,6 +10,6 @@
 @else 
     @var this.normal_round = false
     @var this.challenge_round = true
-    @var this.messagePlayersOnStage("&l&e---Challenge Round---")
+    @var this.messagePlayersOnStage("&b&l[&a&lN&d&lB&c&lP&b&l] &6&lCHALLENGE ROUND:")
 @fi
 @var this.evil_round = false

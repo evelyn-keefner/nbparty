@@ -18,7 +18,7 @@
         @var this.normal_round = false
         @var this.challenge_round = false
         @var this.evil_round = true
-        @var this.messagePlayersOnStage("&k&0---&r&l&4EVIL ROUND&k&0---")
+        @var this.messagePlayersOnStage("&0&l[&2&lN&5&lB&4&lP&0&l] &0&l&kaaa&4&lEVIL&0&l&kaaa &4&lROUND:")
         @var this.playSoundToPlayersOnStage("minecraft:entity.ender_dragon.ambient", "0.5", "1.0")
     @else
         @var this.determineNormalOrChallenge()

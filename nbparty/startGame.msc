@@ -4,8 +4,8 @@
 
 @if (nbparty::start_sign_locked)
     @console /execute in minecraft:theta run playsound minecraft:entity.villager.no master {{player.string()}} ~ ~ ~ 1.0 1.27
-    @player [Not Block Party] The start sign has been locked by an admin! Please wait for them to start the game. 
-    @player &7(If you believe this to be a mistake, contact an nbp creator (hybyrn, MeddleLyn, goomyii))
+    @player &b&l[&a&lN&d&lB&c&lP&b&l] &f&oThe start sign has been locked by an admin! Please wait for them to start the game. 
+    @player &7&o(If you believe this to be a mistake, contact an nbp creator (hybyrn, MeddleLyn, goomyii))
     @return
 @fi
 
@@ -14,11 +14,11 @@
     @if nbparty::currentGame.players.length() == 0
         @var nbparty::currentGame.endGame()
     @fi
-    @player [Not Block Party] There is a game currently running! Please wait until it is finished.
+    @player &b&l[&a&lN&d&lB&c&lP&b&l] &f&oThere is a game currently running! Please wait until it is finished.
 @else
     @if (nbparty::currentGame.players.length() == 0)
         @console /execute in minecraft:theta run playsound minecraft:entity.villager.no master {{player.string()}} ~ ~ ~ 1.0 1.27
-        @player [Not Block Party] There are no players to start the game with!
+        @player &b&l[&a&lN&d&lB&c&lP&b&l] &f&oThere are no players to start the game with!
     @else
         # @console for release, @var for testing (to include player context and get proper errors)
         # @var nbparty::currentGame.startGame()

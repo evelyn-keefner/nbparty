@@ -9,11 +9,11 @@
     @if nbparty::currentGame.players.length() == 0
         @var nbparty::currentGame.endGame()
     @fi
-    @player [nbp] There is a game currently running! Please wait until it is finished.
+    @player &b&l[&a&lN&d&lB&c&lP&b&l] &f&oThere is a game currently running! Please wait until it is finished.
 @else
     @if (nbparty::currentGame.players.length() == 0)
         @console /execute in minecraft:theta run playsound minecraft:entity.villager.no master {{player.string()}} ~ ~ ~ 1.0 1.27
-        @player [nbp] There are no players to start the game with!
+        @player &b&l[&a&lN&d&lB&c&lP&b&l] &f&oThere are no players to start the game with!
     @else
         # @console for release, @var for testing (to include player context and get proper errors)
         @var nbparty::currentGame.startGame()

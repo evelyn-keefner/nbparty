@@ -29,40 +29,40 @@
 @fi
 
 @if (stat == 0)
-    @var title_text += "&4Deaths"
+    @var title_text += "&cDeaths"
     @for Int i in list::range(0, player_list_length)
         @var parallel_stat_list.append(math::roundToPlaces(Double(nbparty::deaths[player_list[i]][mode]), 0))
     @done
     @var current_player_stat = math::roundToPlaces(Double(nbparty::deaths[player][mode]), 0)
     @bypass /data merge entity {{leaderboard.stat_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/red_wool'}}
 @elseif (stat == 1)
-    @var title_text += "&7Stages Passed"
+    @var title_text += "&6Stages Passed"
     @for Int i in list::range(0, player_list_length)
         @var parallel_stat_list.append(math::roundToPlaces(Double(nbparty::stages_passed[player_list[i]][mode]), 0))
     @done
     @var current_player_stat = math::roundToPlaces(Double(nbparty::stages_passed[player][mode]), 0)
-    @bypass /data merge entity {{leaderboard.stat_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/light_gray_wool'}}
+    @bypass /data merge entity {{leaderboard.stat_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/orange_wool'}}
 @elseif (stat == 2)
-    @var title_text += "&aHighest Stage Reached"
+    @var title_text += "&eHighest Stage Reached"
     @for Int i in list::range(0, player_list_length)
         @var parallel_stat_list.append(math::roundToPlaces(Double(nbparty::highest_stage[player_list[i]][mode]), 0))
     @done
     @var current_player_stat = math::roundToPlaces(Double(nbparty::highest_stage[player][mode]), 0)
-    @bypass /data merge entity {{leaderboard.stat_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/lime_wool'}}
+    @bypass /data merge entity {{leaderboard.stat_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/yellow_wool'}}
 @elseif (stat == 3)
-    @var title_text += "&eWins"
+    @var title_text += "&aWins"
     @for Int i in list::range(0, player_list_length)
         @var parallel_stat_list.append(math::roundToPlaces(Double(nbparty::wins[player_list[i]][mode]), 0))
     @done
     @var current_player_stat = math::roundToPlaces(Double(nbparty::wins[player][mode]), 0)
-    @bypass /data merge entity {{leaderboard.stat_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/yellow_wool'}}
+    @bypass /data merge entity {{leaderboard.stat_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/lime_wool'}}
 @elseif (stat == 4)
-    @var title_text += "&5Average Rounds Survived"
+    @var title_text += "&bAverage Rounds Survived"
     @for Int i in list::range(0, player_list_length)
         @var parallel_stat_list.append(math::roundToPlaces(nbparty::average_rounds_survived[player_list[i]][mode], 2))
     @done
     @var current_player_stat = math::roundToPlaces(Double(nbparty::average_rounds_survived[player][mode]), 2)
-    @bypass /data merge entity {{leaderboard.stat_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/purple_wool'}}
+    @bypass /data merge entity {{leaderboard.stat_switcher_text_display.getUniqueId()}} {text:{atlas:'blocks',sprite:'block/light_blue_wool'}}
 @fi
 
 @for Int i in list::range(0, 10)

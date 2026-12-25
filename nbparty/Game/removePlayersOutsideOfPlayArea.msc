@@ -2,7 +2,7 @@
 @fast
 @for String player_name in this.players
     @if !this.playerInPlayableArea(player_name)
-        @var this.messagePlayersOnStage("&z{{player_name}} left the play area!")
+        @var this.messageAllPlayers("&b&l[&a&lN&d&lB&c&lP&b&l] &c&o{{player_name}} left the play area! Cheater!")
         @var this.eliminatePlayer(player_name)
     @fi
 @done

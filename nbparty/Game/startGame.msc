@@ -2,13 +2,13 @@
 @if (!this.beginCountdown())
     @if (this.times_start_pressed % 2 != 0)
         @var this.playSoundToAllPlayers("minecraft:entity.villager.hurt", "1.0", "1.27")
-        @var this.messageAllPlayers("[Not Block Party] Start cancelled!")
+        @var this.messageAllPlayers("&b&l[&a&lN&d&lB&c&lP&b&l] &f&oStart cancelled!")
     @fi
     @return
 @fi
 
 @var this.playSoundToAllPlayers("minecraft:entity.experience_orb.pickup", "1.0", "1.0")
-@var this.messageAllPlayers("[Not Block Party] Start!")
+@var this.messageAllPlayers("&b&l[&a&lN&d&lB&c&lP&b&l] &a&lStart!")
 @var this.teleportPlayersToStage()
 
 @var this.game_active = true
@@ -30,10 +30,10 @@
 
 @var this.determineIfStatsValid()
 @if (!this.stats_valid)
-    @var this.messagePlayersOnStage("[Not Block Party] All stats are invalidated for this game! Not enough players.")
+    @var this.messagePlayersOnStage("&b&l[&a&lN&d&lB&c&lP&b&l] &f&oAll stats are invalidated for this game! Not enough players.")
 
     @var this.stats_valid = true
-    @var this.messagePlayersOnStage("overriding and making stats valid")
+    @var this.messagePlayersOnStage("&b&l[&a&lN&d&lB&c&lP&b&l] &f&oOverriding and making stats valid!")
 @fi
 
 # in theory last round never gets reached
@@ -51,7 +51,7 @@
     # update round #
     @var this.round += 1
     # update players about how long they will have to run to block 
-    @var this.messagePlayersOnStage("[Not Block Party] Round {{this.round}}: {{math::roundToPlaces(Double(this.ticksToSeconds(this.getDelayTimeFromRound())), 2)}} seconds")
+    @var this.messagePlayersOnStage("&b&l[&a&lN&d&lB&c&lP&b&l] &b&lRound {{this.round}}: &f&o{{math::roundToPlaces(Double(this.ticksToSeconds(this.getDelayTimeFromRound())), 2)}} seconds!")
     # chooses new random stage, pastes it to main area, and adds blocks in stage to a Block[] list
     @var this.determineRoundType()
     @var this.newRandomStage()
@@ -83,6 +83,6 @@
     @var this.checkForWinner()
 @done
 
-@var this.messageAllPlayers("The party is over now.")
+@var this.messageAllPlayers("&b&l[&a&lN&d&lB&c&lP&b&l] &f&oThe party is over now >:C. Congrats. You beat my Block Party puzzle. I hope you're happy with yourself.")
 @var this.endGame()
 @return
