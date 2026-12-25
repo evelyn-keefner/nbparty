@@ -1,19 +1,19 @@
 # Namespace import should be ran first, the death region should be setup, then this should be ran.
 @fast
 
-@define String join_script = "https://paste.minr.org/ijazomayal"
-@define String start_script = "https://paste.minr.org/qadanikowe"
-@define String easy_mode_script = "https://paste.minr.org/adecakewus"
-@define String normal_mode_script = "https://paste.minr.org/qitafaqonu"
-@define String evil_mode_script = "https://paste.minr.org/ihidokamaf"
-@define String stats_script = "https://paste.minr.org/odimiribax"
+@define String join_script = "https://gobin.minr.org/ijazomayal"
+@define String start_script = "https://gobin.minr.org/qadanikowe"
+@define String easy_mode_script = "https://gobin.minr.org/adecakewus"
+@define String normal_mode_script = "https://gobin.minr.org/qitafaqonu"
+@define String evil_mode_script = "https://gobin.minr.org/ihidokamaf"
+@define String stats_script = "https://gobin.minr.org/odimiribax"
 
-@define String end_game_script = "https://paste.minr.org/iguweqiwaq"
-@define String admin_start_script = "https://paste.minr.org/iseviduzuy"
-@define String lock_start_script = "https://paste.minr.org/nozexezari"
-@define String set_player_stats_script = "https://paste.minr.org/nizecuhawu"
+@define String end_game_script = "https://gobin.minr.org/iguweqiwaq"
+@define String admin_start_script = "https://gobin.minr.org/iseviduzuy"
+@define String lock_start_script = "https://gobin.minr.org/nozexezari"
+@define String set_player_stats_script = "https://gobin.minr.org/nizecuhawu"
 
-@define String death_region_script = "https://paste.minr.org/agukaxagah"
+@define String death_region_script = "https://gobin.minr.org/agukaxagah"
 
 # join signs
 # join sign near spawn

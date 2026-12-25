@@ -7,9 +7,9 @@
 @bypass /execute in minecraft:theta positioned {{x}} {{y}} {{z}} run minecraft:kill @e[type=minecraft:interaction,limit=10,distance=..2]
 @bypass /execute in minecraft:theta positioned {{x}} {{y + 3}} {{z}} run minecraft:kill @e[type=minecraft:text_display,limit=10,distance=..2]
 
-@define String mode_switcher_script = "https://paste.minr.org/ijabegimec"
-@define String refresh_script = "https://paste.minr.org/aqaluzusac"
-@define String stat_switcher_script = "https://paste.minr.org/rimolodehe"
+@define String mode_switcher_script = "https://gobin.minr.org/ijabegimec"
+@define String refresh_script = "https://gobin.minr.org/aqaluzusac"
+@define String stat_switcher_script = "https://gobin.minr.org/rimolodehe"
 
 # randomize before every creation of a new entity
 @define Int[] iUUID
